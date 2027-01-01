@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: otc-postgres-lab
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro,Z
+
+volumes:
+  postgres_data:
